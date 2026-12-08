@@ -36,14 +36,14 @@ public class FormatTests
     // rendering, so the pdf is given the repo's Aptos files to be the same everywhere.
     static PdfCreateOptions AptosPdfOptions()
     {
-        var directory = Path.Combine(ProjectFiles.ProjectDirectory, "..", "Fonts");
+        var directory = ProjectFiles.ProjectDirectory + ".." + "Fonts";
         return new PdfCreateOptions()
             .UseFontFamily(
                 "Aptos",
-                File.ReadAllBytes(Path.Combine(directory, "Aptos_400.ttf")),
-                File.ReadAllBytes(Path.Combine(directory, "Aptos_700.ttf")),
-                File.ReadAllBytes(Path.Combine(directory, "Aptos_400_Italic.ttf")),
-                File.ReadAllBytes(Path.Combine(directory, "Aptos_700_Italic.ttf")));
+                File.ReadAllBytes(directory + "Aptos_400.ttf"),
+                File.ReadAllBytes(directory + "Aptos_700.ttf"),
+                File.ReadAllBytes(directory + "Aptos_400_Italic.ttf"),
+                File.ReadAllBytes(directory + "Aptos_700_Italic.ttf"));
     }
 
     [Test]

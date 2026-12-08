@@ -23,7 +23,7 @@ public static class ModuleInitializer
     [ModuleInitializer]
     public static void InitializeFonts()
     {
-        var directory = Path.Combine(ProjectFiles.ProjectDirectory, "..", "Fonts");
+        var directory = ProjectFiles.ProjectDirectory + ".." + "Fonts";
         AddFont(directory, "Aptos", "Aptos_400.ttf", OfficeFontStyle.Regular);
         AddFont(directory, "Aptos", "Aptos_400_Italic.ttf", OfficeFontStyle.Italic);
         AddFont(directory, "Aptos", "Aptos_700.ttf", OfficeFontStyle.Bold);
