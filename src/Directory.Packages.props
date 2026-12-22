@@ -14,7 +14,7 @@
     <PackageVersion Include="OfficeIMO.Epub.Image" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.IWork" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Mhtml" Version="4.0.1" />
-    <PackageVersion Include="OfficeIMO.OneNote" Version="4.0.0" />
+    <PackageVersion Include="OfficeIMO.OneNote" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.OpenDocument" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Pdf" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Project" Version="4.0.0" />
