@@ -1,0 +1,9 @@
+﻿{
+  Subject: The Subject,
+  From: from@example.com,
+  Recipients: [
+    To: one@example.com,
+    To: two@example.com
+  ],
+  Date: DateTimeOffset_1
+}

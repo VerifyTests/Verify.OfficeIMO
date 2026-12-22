@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "rtf",
-            (_, stream, context) => Convert(RtfDocument.Load(stream), context));
+            (_, stream, context) => Loaded(RtfDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<RtfDocument>(Convert);
     }
 
@@ -24,7 +24,7 @@ public static partial class VerifyOfficeIMO
             properties.Company,
             properties.Category,
             properties.Keywords,
-            properties.Comments,
+            properties.Description,
             Paragraphs = paragraphs.Count
         };
 

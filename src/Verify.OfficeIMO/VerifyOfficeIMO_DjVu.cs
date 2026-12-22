@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "djvu",
-            (_, stream, context) => Convert(DjVuDocument.Load(stream), context));
+            (_, stream, context) => Loaded(DjVuDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<DjVuDocument>(Convert);
     }
 
@@ -28,11 +28,20 @@ public static partial class VerifyOfficeIMO
             Bookmarks = document.Bookmarks.Select(_ => _.Title).ToList()
         };
 
+        // A page is a scan, so is rendered at the resolution it was scanned at, rather than at the
+        // 96 dpi that Scale 1 means
         var derived = Pages(
             context,
             pages.Count,
             _ => pages[_].GetText().Text,
-            _ => OfficeRasterImageEncoder.Encode(pages[_].Render().Image, OfficeImageExportFormat.Png));
+            _ => pages[_]
+                .ToImage(
+                    Render(
+                        new DjVuImageExportOptions
+                        {
+                            Scale = pages[_].Dpi / 96d
+                        }))
+                .Bytes);
         return new(info, derived);
     }
 }

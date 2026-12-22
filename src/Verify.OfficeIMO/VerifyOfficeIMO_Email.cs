@@ -6,10 +6,10 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "eml",
-            (_, stream, context) => Convert(EmailDocument.Load(stream), context));
+            (_, stream, context) => Loaded(EmailDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterStreamConverter(
             "msg",
-            (_, stream, context) => Convert(EmailDocument.Load(stream), context));
+            (_, stream, context) => Loaded(EmailDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<EmailDocument>(Convert);
     }
 
@@ -43,10 +43,18 @@ public static partial class VerifyOfficeIMO
 
         if (!context.IsDerivedTargetExcluded("png"))
         {
-            derived.Add(new("png", new MemoryStream(document.ToImage(OfficeImageExportFormat.Png, Render(new EmailImageExportOptions())).Bytes), "Body"));
+            derived.Add(new("png", new MemoryStream(document.ToImage(Render(new EmailImageExportOptions())).Bytes), "Body"));
         }
 
-        var source = Source("eml", document.ToBytes(), context);
+        // eml cannot hold all of a msg, nor an address group as it was written, and is written
+        // anyway rather than failing the verification
+        var bytes = document.ToBytes(
+            new()
+            {
+                Format = EmailFileFormat.Eml,
+                LossPolicy = OfficeLossPolicy.Report
+            });
+        var source = Source("eml", bytes, context);
         return new(info, source, derived);
     }
 

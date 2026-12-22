@@ -11,6 +11,7 @@
   <ScheduleFromStart>1</ScheduleFromStart>
   <StartDate>2026-10-05T08:00:00</StartDate>
   <FinishDate>2026-10-14T17:00:00</FinishDate>
+  <CriticalSlackLimit>0</CriticalSlackLimit>
   <CurrencyDigits>2</CurrencyDigits>
   <CurrencySymbol>zł</CurrencySymbol>
   <CurrencyCode>PLN</CurrencyCode>
@@ -20,6 +21,7 @@
   <MinutesPerDay>480</MinutesPerDay>
   <MinutesPerWeek>2400</MinutesPerWeek>
   <DaysPerMonth>20</DaysPerMonth>
+  <MultipleCriticalPaths>0</MultipleCriticalPaths>
   <Calendars>
     <Calendar>
       <UID>1</UID>
@@ -234,6 +236,7 @@
       <LateFinish>2026-10-14T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <FixedCost>0</FixedCost>
+      <FixedCostAccrual>3</FixedCostAccrual>
       <PercentComplete>0</PercentComplete>
       <PercentWorkComplete>0</PercentWorkComplete>
       <Cost>500000</Cost>
@@ -244,6 +247,10 @@
       <RemainingCost>500000</RemainingCost>
       <RemainingWork>PT40H0M0S</RemainingWork>
       <ConstraintType>0</ConstraintType>
+      <LevelingCanSplit>1</LevelingCanSplit>
+      <LevelingDelay>0</LevelingDelay>
+      <LevelingDelayFormat>8</LevelingDelayFormat>
+      <IgnoreResourceCalendar>0</IgnoreResourceCalendar>
       <Baseline>
         <Number>0</Number>
         <Start>2026-10-05T08:00:00</Start>
@@ -252,9 +259,26 @@
         <DurationFormat>39</DurationFormat>
         <Work>PT40H0M0S</Work>
         <Cost>500000</Cost>
+        <FixedCost>0</FixedCost>
       </Baseline>
       <Active>1</Active>
       <Manual>0</Manual>
+      <TimephasedData>
+        <Type>9</Type>
+        <UID>0</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>10</Type>
+        <UID>0</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>500000</Value>
+      </TimephasedData>
     </Task>
     <Task>
       <UID>1</UID>
@@ -280,6 +304,7 @@
       <LateFinish>2026-10-14T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <FixedCost>0</FixedCost>
+      <FixedCostAccrual>3</FixedCostAccrual>
       <PercentComplete>0</PercentComplete>
       <PercentWorkComplete>0</PercentWorkComplete>
       <Cost>500000</Cost>
@@ -290,6 +315,10 @@
       <RemainingCost>500000</RemainingCost>
       <RemainingWork>PT40H0M0S</RemainingWork>
       <ConstraintType>0</ConstraintType>
+      <LevelingCanSplit>1</LevelingCanSplit>
+      <LevelingDelay>0</LevelingDelay>
+      <LevelingDelayFormat>8</LevelingDelayFormat>
+      <IgnoreResourceCalendar>0</IgnoreResourceCalendar>
       <Baseline>
         <Number>0</Number>
         <Start>2026-10-05T08:00:00</Start>
@@ -298,9 +327,26 @@
         <DurationFormat>39</DurationFormat>
         <Work>PT40H0M0S</Work>
         <Cost>500000</Cost>
+        <FixedCost>0</FixedCost>
       </Baseline>
       <Active>1</Active>
       <Manual>0</Manual>
+      <TimephasedData>
+        <Type>9</Type>
+        <UID>1</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>10</Type>
+        <UID>1</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>500000</Value>
+      </TimephasedData>
     </Task>
     <Task>
       <UID>2</UID>
@@ -326,6 +372,7 @@
       <LateFinish>2026-10-07T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <FixedCost>0</FixedCost>
+      <FixedCostAccrual>3</FixedCostAccrual>
       <PercentComplete>0</PercentComplete>
       <PercentWorkComplete>0</PercentWorkComplete>
       <Cost>0</Cost>
@@ -336,6 +383,10 @@
       <RemainingCost>0</RemainingCost>
       <RemainingWork>PT0H0M0S</RemainingWork>
       <ConstraintType>0</ConstraintType>
+      <LevelingCanSplit>1</LevelingCanSplit>
+      <LevelingDelay>0</LevelingDelay>
+      <LevelingDelayFormat>8</LevelingDelayFormat>
+      <IgnoreResourceCalendar>0</IgnoreResourceCalendar>
       <Baseline>
         <Number>0</Number>
         <Start>2026-10-05T08:00:00</Start>
@@ -344,6 +395,7 @@
         <DurationFormat>39</DurationFormat>
         <Work>PT0H0M0S</Work>
         <Cost>0</Cost>
+        <FixedCost>0</FixedCost>
       </Baseline>
       <Active>1</Active>
       <Manual>0</Manual>
@@ -372,6 +424,7 @@
       <LateFinish>2026-10-14T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <FixedCost>0</FixedCost>
+      <FixedCostAccrual>3</FixedCostAccrual>
       <PercentComplete>0</PercentComplete>
       <PercentWorkComplete>0</PercentWorkComplete>
       <Cost>500000</Cost>
@@ -382,6 +435,11 @@
       <RemainingCost>500000</RemainingCost>
       <RemainingWork>PT40H0M0S</RemainingWork>
       <ConstraintType>0</ConstraintType>
+      <LevelingCanSplit>1</LevelingCanSplit>
+      <LevelingDelay>0</LevelingDelay>
+      <LevelingDelayFormat>8</LevelingDelayFormat>
+      <IgnoreResourceCalendar>0</IgnoreResourceCalendar>
+      <Notes>Synthetic notes: café / Łódź / 日本語</Notes>
       <PredecessorLink>
         <PredecessorUID>2</PredecessorUID>
         <Type>1</Type>
@@ -400,9 +458,26 @@
         <DurationFormat>39</DurationFormat>
         <Work>PT40H0M0S</Work>
         <Cost>500000</Cost>
+        <FixedCost>0</FixedCost>
       </Baseline>
       <Active>1</Active>
       <Manual>0</Manual>
+      <TimephasedData>
+        <Type>9</Type>
+        <UID>3</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>10</Type>
+        <UID>3</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>500000</Value>
+      </TimephasedData>
     </Task>
     <Task>
       <UID>4</UID>
@@ -428,6 +503,7 @@
       <LateFinish>2026-10-14T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <FixedCost>0</FixedCost>
+      <FixedCostAccrual>3</FixedCostAccrual>
       <PercentComplete>0</PercentComplete>
       <PercentWorkComplete>0</PercentWorkComplete>
       <Cost>0</Cost>
@@ -438,6 +514,10 @@
       <RemainingCost>0</RemainingCost>
       <RemainingWork>PT0H0M0S</RemainingWork>
       <ConstraintType>0</ConstraintType>
+      <LevelingCanSplit>1</LevelingCanSplit>
+      <LevelingDelay>0</LevelingDelay>
+      <LevelingDelayFormat>8</LevelingDelayFormat>
+      <IgnoreResourceCalendar>0</IgnoreResourceCalendar>
       <PredecessorLink>
         <PredecessorUID>3</PredecessorUID>
         <Type>1</Type>
@@ -452,6 +532,7 @@
         <DurationFormat>39</DurationFormat>
         <Work>PT0H0M0S</Work>
         <Cost>0</Cost>
+        <FixedCost>0</FixedCost>
       </Baseline>
       <Active>1</Active>
       <Manual>0</Manual>
@@ -465,6 +546,8 @@
       <Type>1</Type>
       <IsNull>0</IsNull>
       <MaxUnits>1</MaxUnits>
+      <CanLevel>1</CanLevel>
+      <AccrueAt>3</AccrueAt>
       <Work>PT0H0M0S</Work>
       <ActualWork>PT0H0M0S</ActualWork>
       <RemainingWork>PT0H0M0S</RemainingWork>
@@ -491,6 +574,8 @@
       <IsNull>0</IsNull>
       <Initials>E</Initials>
       <MaxUnits>1</MaxUnits>
+      <CanLevel>1</CanLevel>
+      <AccrueAt>3</AccrueAt>
       <Work>PT40H0M0S</Work>
       <ActualWork>PT0H0M0S</ActualWork>
       <RemainingWork>PT40H0M0S</RemainingWork>
@@ -507,6 +592,22 @@
         <Cost>500000</Cost>
       </Baseline>
       <IsCostResource>0</IsCostResource>
+      <TimephasedData>
+        <Type>7</Type>
+        <UID>1</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>8</Type>
+        <UID>1</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>500000</Value>
+      </TimephasedData>
     </Resource>
   </Resources>
   <Assignments>
@@ -518,6 +619,8 @@
       <ActualCost>0</ActualCost>
       <ActualWork>PT0H0M0S</ActualWork>
       <Cost>0</Cost>
+      <CostRateTable>0</CostRateTable>
+      <Delay>0</Delay>
       <Finish>2026-10-07T17:00:00</Finish>
       <RemainingCost>0</RemainingCost>
       <RemainingWork>PT24H0M0S</RemainingWork>
@@ -540,12 +643,15 @@
       <ActualCost>0</ActualCost>
       <ActualWork>PT0H0M0S</ActualWork>
       <Cost>500000</Cost>
+      <CostRateTable>0</CostRateTable>
+      <Delay>0</Delay>
       <Finish>2026-10-14T17:00:00</Finish>
       <RemainingCost>500000</RemainingCost>
       <RemainingWork>PT40H0M0S</RemainingWork>
       <Start>2026-10-08T08:00:00</Start>
       <Units>1</Units>
       <Work>PT40H0M0S</Work>
+      <WorkContour>0</WorkContour>
       <Baseline>
         <Number>0</Number>
         <Start>2026-10-08T08:00:00</Start>
@@ -553,6 +659,29 @@
         <Work>PT40H0M0S</Work>
         <Cost>500000</Cost>
       </Baseline>
+      <TimephasedData>
+        <Type>1</Type>
+        <UID>4</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>4</Type>
+        <UID>4</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>PT40H0M0S</Value>
+      </TimephasedData>
+      <TimephasedData>
+        <Type>5</Type>
+        <UID>4</UID>
+        <Start>2026-10-08T08:00:00</Start>
+        <Finish>2026-10-14T17:00:00</Finish>
+        <Unit>1</Unit>
+        <Value>500000</Value>
+      </TimephasedData>
     </Assignment>
     <Assignment>
       <UID>5</UID>
@@ -562,6 +691,8 @@
       <ActualCost>0</ActualCost>
       <ActualWork>PT0H0M0S</ActualWork>
       <Cost>0</Cost>
+      <CostRateTable>0</CostRateTable>
+      <Delay>0</Delay>
       <Finish>2026-10-14T17:00:00</Finish>
       <RemainingCost>0</RemainingCost>
       <RemainingWork>PT0H0M0S</RemainingWork>

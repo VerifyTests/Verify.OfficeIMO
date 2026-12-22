@@ -64,14 +64,14 @@ public static void Initialize() =>
 | `ProjectDocument` | mpp | Project xml | `txt` of the task tree, `png` per page of the Gantt view |
 | `PublisherDocument` | pub | none | `txt` and `png` per page |
 | `DjVuDocument` | djvu | none | `txt` and `png` per page |
-| `IWorkSourceDocument` | pages, numbers, key | none | Pages: `txt` and `csv` per table; Numbers: `csv` per table; Keynote: `txt` per slide |
+| `IWorkDocument` | pages, numbers, key | none | Pages: `txt` and `csv` per table; Numbers: `csv` per table; Keynote: `txt` per slide |
 | `AccessDocument` | accdb, mdb | none | `csv` per table |
 
 Each also has an info file of its properties and structure.
 
 Source is "none" where OfficeIMO reads the format but does not write it (Publisher, DjVu, iWork), or does not write it deterministically (OneNote, Access). Office packages (docx, xlsx, pptx, vsdx, xps, epub) are made deterministic via [DeterministicIoPackaging](https://github.com/SimonCropp/DeterministicIoPackaging). An `EpubPublication` is saved with `dcterms:modified` pinned to 2000-01-01. A Project schedule is only rendered when the project has a calendar.
 
-Images are rendered by OfficeIMO itself, with no Office install needed. OpenDocument and RTF have no `png`, since OfficeIMO renders them only via its pdf packages. `ExcludeDerivedTargets("png")` skips rendering.
+Images are rendered by OfficeIMO itself, with no Office install needed, at 96 dpi (a DjVu page at the resolution it was scanned at). OpenDocument and RTF have no `png`, since OfficeIMO renders them only via its pdf packages. `ExcludeDerivedTargets("png")` skips rendering.
 
 Streams and files with any of the extensions above are loaded via OfficeIMO and verified the same way. Other Verify plugins that register the same extensions (for example `pdf` or `xlsx`) will conflict.
 
@@ -103,9 +103,12 @@ public static void InitializeFonts()
 }
 
 static void AddFont(string directory, string family, string file, OfficeFontStyle style) =>
-    VerifyOfficeIMO.Fonts.Add(family, File.ReadAllBytes(Path.Combine(directory, file)), style);
+    VerifyOfficeIMO.Fonts.Add(
+        family,
+        File.ReadAllBytes(Path.Combine(directory, file)),
+        OfficeFontFaceDescriptor.FromStyle(style));
 ```
-<sup><a href='/src/Tests/ModuleInitializer.cs#L19-L41' title='Snippet source file'>snippet source</a> | <a href='#snippet-Fonts' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/ModuleInitializer.cs#L19-L44' title='Snippet source file'>snippet source</a> | <a href='#snippet-Fonts' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -203,14 +206,14 @@ public Task ExcelDocumentInstance()
     using var document = ExcelDocument.Create();
     document.Properties.Title = "The Title";
     var sheet = document.AddSheet("Data");
-    sheet.Cell(1, 1).SetValue("ID");
-    sheet.Cell(1, 2).SetValue("Name");
-    sheet.Cell(2, 1).SetValue(1);
-    sheet.Cell(2, 2).SetValue("John, Doe");
-    sheet.Cell(3, 1).SetValue(2);
-    sheet.Cell(3, 2).SetValue("Jane Smith");
+    sheet.Cell(1, 1).Value("ID");
+    sheet.Cell(1, 2).Value("Name");
+    sheet.Cell(2, 1).Value(1);
+    sheet.Cell(2, 2).Value("John, Doe");
+    sheet.Cell(3, 1).Value(2);
+    sheet.Cell(3, 2).Value("Jane Smith");
     var second = document.AddSheet("Second");
-    second.Cell(1, 1).SetValue("Other");
+    second.Cell(1, 1).Value("Other");
     return Verify(document);
 }
 ```

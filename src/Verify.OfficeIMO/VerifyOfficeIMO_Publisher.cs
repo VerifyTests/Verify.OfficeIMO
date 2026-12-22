@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "pub",
-            (_, stream, context) => Convert(PublisherDocument.Load(stream), context));
+            (_, stream, context) => Loaded(PublisherDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<PublisherDocument>(Convert);
     }
 
@@ -26,7 +26,7 @@ public static partial class VerifyOfficeIMO
                     _.Height
                 })
                 .ToList(),
-            Images = document.Images.Count
+            Images = document.ImageAssets.Count
         };
 
         var derived = Pages(
@@ -39,7 +39,7 @@ public static partial class VerifyOfficeIMO
                     .Select(_ => _.StoryId)
                     .Distinct()
                     .Select(_ => stories.GetValueOrDefault(_, ""))),
-            _ => pages[_].CreateDrawing().ToImage(OfficeImageExportFormat.Png, Render(new OfficeImageExportOptions())).Bytes);
+            _ => pages[_].CreateDrawing().ToImage(Render(new OfficeImageExportOptions())).Bytes);
         return new(info, derived);
     }
 }

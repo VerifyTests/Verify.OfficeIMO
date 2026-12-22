@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "vsdx",
-            (_, stream, context) => Convert(VisioDocument.Load(stream), context));
+            (_, stream, context) => Loaded(VisioDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<VisioDocument>(Convert);
     }
 
@@ -28,7 +28,7 @@ public static partial class VerifyOfficeIMO
                 pages[_].Shapes
                     .Select(_ => _.Text)
                     .Where(_ => !string.IsNullOrEmpty(_))),
-            _ => pages[_].ToImage(OfficeImageExportFormat.Png, Render(new VisioImageExportOptions())).Bytes);
+            _ => pages[_].ToImage(Render(new VisioImageExportOptions())).Bytes);
         return new(info, DeterministicSource("vsdx", document.ToBytes(), context), derived);
     }
 }

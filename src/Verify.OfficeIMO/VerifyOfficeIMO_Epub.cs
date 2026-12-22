@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "epub",
-            (_, stream, context) => Convert(EpubDocument.Load(stream), context));
+            (_, stream, context) => Loaded(EpubDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<EpubDocument>(Convert);
         VerifierSettings.RegisterFileConverter<EpubPublication>(Convert);
     }
@@ -43,7 +43,7 @@ public static partial class VerifyOfficeIMO
             context,
             chapters.Count,
             _ => chapters[_].Text,
-            Rendered(() => document.ToImages(OfficeImageExportFormat.Png, Render(new EpubImageExportOptions()))),
+            Rendered(() => document.ToImages(Render(new EpubImageExportOptions()))),
             "Chapter");
         return new(info, derived);
     }

@@ -25,14 +25,14 @@ public class Samples
         using var document = ExcelDocument.Create();
         document.Properties.Title = "The Title";
         var sheet = document.AddSheet("Data");
-        sheet.Cell(1, 1).SetValue("ID");
-        sheet.Cell(1, 2).SetValue("Name");
-        sheet.Cell(2, 1).SetValue(1);
-        sheet.Cell(2, 2).SetValue("John, Doe");
-        sheet.Cell(3, 1).SetValue(2);
-        sheet.Cell(3, 2).SetValue("Jane Smith");
+        sheet.Cell(1, 1).Value("ID");
+        sheet.Cell(1, 2).Value("Name");
+        sheet.Cell(2, 1).Value(1);
+        sheet.Cell(2, 2).Value("John, Doe");
+        sheet.Cell(3, 1).Value(2);
+        sheet.Cell(3, 2).Value("Jane Smith");
         var second = document.AddSheet("Second");
-        second.Cell(1, 1).SetValue("Other");
+        second.Cell(1, 1).Value("Other");
         return Verify(document);
     }
 
