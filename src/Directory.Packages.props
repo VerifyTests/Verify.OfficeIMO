@@ -23,7 +23,7 @@
     <PackageVersion Include="OfficeIMO.Visio" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Xps" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Excel" Version="4.0.1" />
-    <PackageVersion Include="OfficeIMO.PowerPoint" Version="4.0.0" />
+    <PackageVersion Include="OfficeIMO.PowerPoint" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Word" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Word.Pdf" Version="4.0.0" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="31.0.0" />
