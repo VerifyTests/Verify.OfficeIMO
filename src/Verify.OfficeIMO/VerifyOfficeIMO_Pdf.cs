@@ -6,7 +6,7 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "pdf",
-            (_, stream, context) => ConvertLoaded(PdfDocument.Load(stream), context));
+            (_, stream, context) => Loaded(PdfDocument.Load(stream), context, ConvertRead));
         VerifierSettings.RegisterFileConverter<PdfDocument>(Convert);
     }
 
@@ -14,30 +14,28 @@ public static partial class VerifyOfficeIMO
     static ConversionResult Convert(PdfDocument document, IReadOnlyDictionary<string, object> context)
     {
         var bytes = document.ToBytes();
-        var result = ConvertLoaded(PdfDocument.Load(new MemoryStream(bytes)), context);
+        var result = Loaded(PdfDocument.Load(new MemoryStream(bytes)), context, ConvertRead);
         return new(result.Info, Source("pdf", bytes, context), result.Targets.ToList());
     }
 
-    static ConversionResult ConvertLoaded(PdfDocument document, IReadOnlyDictionary<string, object> context)
+    static ConversionResult ConvertRead(PdfDocument document, IReadOnlyDictionary<string, object> context)
     {
         var properties = document.Properties;
-        var pageCount = document.GetPageLayouts().Count;
+        var pages = document.Pages;
         var info = new
         {
             properties.Title,
             properties.Author,
             properties.Subject,
             properties.Keywords,
-            PageCount = pageCount
+            PageCount = pages.Count
         };
 
-        var images = new Lazy<IReadOnlyList<OfficeImageExportResult>>(
-            () => document.ToImages(Render(new PdfImageExportOptions())));
         var derived = Pages(
             context,
-            pageCount,
-            _ => document.Pages.Extract(_ + 1).ExtractText(),
-            _ => images.Value[_].Bytes);
+            pages.Count,
+            _ => pages[_].ExtractText(),
+            Rendered(() => document.ToImages(Render(new PdfImageExportOptions()))));
         return new(info, derived);
     }
 }

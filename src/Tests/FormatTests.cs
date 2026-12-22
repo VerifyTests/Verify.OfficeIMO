@@ -23,11 +23,15 @@ public class FormatTests
     public Task Pdf()
     {
         var document = PdfDocument.Create(
-                _ => _.Content(_ => _
-                    .H1("Hello World")
-                    .AddParagraph("Second paragraph")),
-                AptosPdfOptions())
-            .Meta(title: "The Title");
+            _ => _.Content(_ => _
+                .H1("Hello World")
+                .Paragraph("Second paragraph")),
+            AptosPdfOptions());
+        document.UpdateProperties(
+            new()
+            {
+                Title = "The Title"
+            });
         return Verify(document);
     }
 
@@ -38,7 +42,7 @@ public class FormatTests
     {
         var directory = ProjectFiles.ProjectDirectory + ".." + "Fonts";
         return new PdfCreateOptions()
-            .UseFontFamily(
+            .FontFamily(
                 "Aptos",
                 File.ReadAllBytes(directory + "Aptos_400.ttf"),
                 File.ReadAllBytes(directory + "Aptos_700.ttf"),
@@ -61,10 +65,10 @@ public class FormatTests
     {
         var document = OdsDocument.Create();
         var sheet = document.AddSheet("Data");
-        sheet.Cell(0, 0).SetString("ID");
-        sheet.Cell(0, 1).SetString("Name");
-        sheet.Cell(1, 0).SetString("1");
-        sheet.Cell(1, 1).SetString("John, Doe");
+        sheet.Cell(0, 0).Text("ID");
+        sheet.Cell(0, 1).Text("Name");
+        sheet.Cell(1, 0).Text("1");
+        sheet.Cell(1, 1).Text("John, Doe");
         return Verify(document);
     }
 
@@ -81,7 +85,12 @@ public class FormatTests
     [Test]
     public Task Epub()
     {
-        var publication = EpubPublication.Create("The Title", identifier: "urn:uuid:8b0c3c55-3a8f-4f4b-9d6c-1f0f6d6c1a11");
+        var publication = EpubPublication.Create(
+            new()
+            {
+                Title = "The Title",
+                Identifier = "urn:uuid:8b0c3c55-3a8f-4f4b-9d6c-1f0f6d6c1a11"
+            });
         publication.AddChapter("c1", "chapter1.xhtml", "Chapter One", "<p>Hello World</p>");
         publication.AddChapter("c2", "chapter2.xhtml", "Chapter Two", "<p>Second chapter</p>");
         return Verify(publication);
@@ -90,48 +99,68 @@ public class FormatTests
     [Test]
     public Task Email()
     {
-        var document = new EmailDocument
-        {
-            Subject = "The Subject",
-            From = new("from@example.com", "From Name"),
-            Date = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero),
-            MessageId = "<message@example.com>"
-        };
-        document.Recipients.Add(new(EmailRecipientKind.To, new("to@example.com")));
+        var document = EmailDocument.Create();
+        document.Subject = "The Subject";
+        document.From = new("from@example.com", "From Name");
+        document.Date = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero);
+        document.MessageId = "<message@example.com>";
+        document.AddRecipient(new(EmailRecipientKind.To, new("to@example.com")));
         document.Body.Text = "Hello World";
         return Verify(document);
+    }
+
+    // an address group is flattened when the message is written as eml
+    [Test]
+    public Task EmailWithAddressGroup()
+    {
+        var eml = """
+                  From: from@example.com
+                  To: Team: one@example.com, two@example.com;
+                  Subject: The Subject
+                  Date: Fri, 02 Jan 2026 03:04:05 +0000
+                  Message-ID: <message@example.com>
+                  Content-Type: text/plain
+
+                  Hello World
+                  """;
+        return Verify(new MemoryStream(Encoding.UTF8.GetBytes(eml.ReplaceLineEndings("\r\n"))), "eml");
     }
 
     [Test]
     public Task Mhtml()
     {
-        var document = new MhtmlDocument(
+        var document = MhtmlDocument.Create(
             "<html><body><h1>Hello World</h1><p>Second paragraph</p></body></html>",
-            contentLocation: "https://example.com/page.html",
-            subject: "The Subject");
+            new()
+            {
+                ContentLocation = "https://example.com/page.html",
+                Subject = "The Subject"
+            });
         return Verify(document);
     }
 
     [Test]
     public Task OneNote()
     {
-        var section = new OneNoteSection
-        {
-            Name = "Section"
-        };
+        var section = OneNoteSection.Create(
+            new()
+            {
+                Name = "Section"
+            });
         var page = new OneNotePage
         {
             Title = "The Page"
         };
         var outline = new OneNoteOutline();
         var paragraph = new OneNoteParagraph();
-        paragraph.Runs.Add(new()
-        {
-            Text = "Hello World"
-        });
-        outline.Children.Add(paragraph);
-        page.Outlines.Add(outline);
-        section.Pages.Add(page);
+        paragraph.AddRun(
+            new()
+            {
+                Text = "Hello World"
+            });
+        outline.AddChild(paragraph);
+        page.AddOutline(outline);
+        section.AddPage(page);
         return Verify(section);
     }
 
@@ -139,7 +168,7 @@ public class FormatTests
     public Task Project()
     {
         using var document = ProjectDocument.Create();
-        document.Title = "The Title";
+        document.Properties.Title = "The Title";
         document.Settings.StartDate = new(2026, 10, 5, 8, 0, 0);
         document.Calendar = document.Calendars.AddStandardWorkingWeek();
         var summary = document.Tasks.AddSummary("Delivery");

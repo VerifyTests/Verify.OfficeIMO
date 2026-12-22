@@ -6,10 +6,10 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "mht",
-            (_, stream, context) => Convert(MhtmlDocument.Load(stream), context));
+            (_, stream, context) => Loaded(MhtmlDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterStreamConverter(
             "mhtml",
-            (_, stream, context) => Convert(MhtmlDocument.Load(stream), context));
+            (_, stream, context) => Loaded(MhtmlDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<MhtmlDocument>(Convert);
     }
 
@@ -32,7 +32,7 @@ public static partial class VerifyOfficeIMO
         {
             var options = Render(new HtmlRenderOptions());
             document.ConfigureRenderOptions(options);
-            var image = document.HtmlDocument.ToImage(OfficeImageExportFormat.Png, options);
+            var image = document.HtmlDocument.ToImage(options);
             derived.Add(new("png", new MemoryStream(image.Bytes), "Page"));
         }
 

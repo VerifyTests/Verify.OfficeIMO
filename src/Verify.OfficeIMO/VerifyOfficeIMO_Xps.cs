@@ -6,10 +6,10 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "xps",
-            (_, stream, context) => Convert(XpsDocument.Load(stream), context));
+            (_, stream, context) => Loaded(XpsDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterStreamConverter(
             "oxps",
-            (_, stream, context) => Convert(XpsDocument.Load(stream), context));
+            (_, stream, context) => Loaded(XpsDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterFileConverter<XpsDocument>(Convert);
     }
 
@@ -26,7 +26,7 @@ public static partial class VerifyOfficeIMO
             context,
             pages.Count,
             _ => pages[_].ExtractText(),
-            _ => pages[_].ToImage(OfficeImageExportFormat.Png, Render(new OfficeImageExportOptions())).Bytes);
+            _ => pages[_].ToImage(Render(new OfficeImageExportOptions())).Bytes);
         return new(info, DeterministicSource("xps", document.ToBytes(), context), derived);
     }
 }

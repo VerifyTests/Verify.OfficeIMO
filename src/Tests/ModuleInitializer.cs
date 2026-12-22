@@ -36,7 +36,10 @@ public static class ModuleInitializer
     }
 
     static void AddFont(string directory, string family, string file, OfficeFontStyle style) =>
-        VerifyOfficeIMO.Fonts.Add(family, File.ReadAllBytes(Path.Combine(directory, file)), style);
+        VerifyOfficeIMO.Fonts.Add(
+            family,
+            File.ReadAllBytes(Path.Combine(directory, file)),
+            OfficeFontFaceDescriptor.FromStyle(style));
 
     #endregion
 

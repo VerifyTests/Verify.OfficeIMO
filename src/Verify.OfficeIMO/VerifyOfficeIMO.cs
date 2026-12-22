@@ -17,6 +17,7 @@ public static partial class VerifyOfficeIMO
     static T Render<T>(T options)
         where T : OfficeImageExportOptions
     {
+        options.Format = OfficeImageExportFormat.Png;
         options.Fonts = Fonts;
         return options;
     }
@@ -30,6 +31,7 @@ public static partial class VerifyOfficeIMO
 
         Initialized = true;
 
+        VerifierSettings.AddExtraSettings(_ => _.Converters.Add(new OfficeLengthConverter()));
         VerifierSettings.RegisterStreamConverter(
             "docx",
             (_, stream, context) => ConvertLoaded(WordDocument.Load(stream), context));
@@ -146,6 +148,20 @@ public static partial class VerifyOfficeIMO
             return Task.CompletedTask;
         };
 
+    // For a format whose conversion makes every target before it returns, so a document loaded here
+    // can be disposed as soon as it is converted
+    static ConversionResult Loaded<T>(
+        T document,
+        IReadOnlyDictionary<string, object> context,
+        Func<T, IReadOnlyDictionary<string, object>, ConversionResult> convert)
+        where T : IDisposable
+    {
+        using (document)
+        {
+            return convert(document, context);
+        }
+    }
+
     static ConversionResult Convert(WordDocument document, IReadOnlyDictionary<string, object> context) =>
         Convert(document, context, null);
 
@@ -190,7 +206,7 @@ public static partial class VerifyOfficeIMO
         // Word renders every page in one pass, so the pages not wanted are dropped after
         if (!context.IsDerivedTargetExcluded("png"))
         {
-            var pages = document.ToImages(OfficeImageExportFormat.Png, Render(new WordImageExportOptions()));
+            var pages = document.ToImages(Render(new WordImageExportOptions()));
             for (var index = 0; index < pages.Count; index++)
             {
                 var page = index + 1;
@@ -247,7 +263,7 @@ public static partial class VerifyOfficeIMO
 
             if (includePng)
             {
-                derived.Add(Png(sheet.ToImage(OfficeImageExportFormat.Png, Render(new ExcelImageExportOptions())), sheet.Name));
+                derived.Add(Png(sheet.ToImage(Render(new ExcelImageExportOptions())), sheet.Name));
             }
         }
 
@@ -301,7 +317,7 @@ public static partial class VerifyOfficeIMO
 
             if (includePng)
             {
-                derived.Add(Png(slide.ToImage(OfficeImageExportFormat.Png, Render(new PowerPointImageExportOptions())), $"Slide{page}"));
+                derived.Add(Png(slide.ToImage(Render(new PowerPointImageExportOptions())), $"Slide{page}"));
             }
         }
 

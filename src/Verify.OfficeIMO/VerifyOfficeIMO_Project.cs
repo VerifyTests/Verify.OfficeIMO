@@ -20,14 +20,15 @@ public static partial class VerifyOfficeIMO
     // the rendered schedule is a page of the document.
     static ConversionResult Convert(ProjectDocument document, IReadOnlyDictionary<string, object> context, Func<Task>? cleanup)
     {
+        var properties = document.Properties;
         var info = new
         {
             document.Name,
-            document.Title,
-            document.Author,
-            document.Subject,
-            document.Company,
-            document.Manager,
+            properties.Title,
+            properties.Author,
+            properties.Subject,
+            properties.Company,
+            properties.Manager,
             TaskCount = document.AllTasks.Count()
         };
 
@@ -43,14 +44,14 @@ public static partial class VerifyOfficeIMO
         if (document.Calendar != null &&
             !context.IsDerivedTargetExcluded("png"))
         {
-            var view = document.CreateView(document.CalculateSchedule());
+            var view = document.CreateView(schedule: document.CalculateSchedule());
             var pages = view.Render();
             derived.AddRange(
                 Pages(
                     context,
                     pages.Count,
                     null,
-                    _ => pages[_].Drawing.ToImage(OfficeImageExportFormat.Png, Render(new OfficeImageExportOptions())).Bytes));
+                    _ => pages[_].Drawing.ToImage(Render(new OfficeImageExportOptions())).Bytes));
         }
 
         Target? source = null;
@@ -63,7 +64,7 @@ public static partial class VerifyOfficeIMO
                 document.ToXml(
                     new()
                     {
-                        AllowLoss = true
+                        LossPolicy = OfficeLossPolicy.Report
                     }));
         }
 

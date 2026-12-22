@@ -18,10 +18,10 @@ public class OpenXmlTests
         using (var source = ExcelDocument.Create())
         {
             var sheet = source.AddSheet("Data");
-            sheet.Cell(1, 1).SetValue("ID");
-            sheet.Cell(1, 2).SetValue("Name");
-            sheet.Cell(2, 1).SetValue(1);
-            sheet.Cell(2, 2).SetValue("John Doe");
+            sheet.Cell(1, 1).Value("ID");
+            sheet.Cell(1, 2).Value("Name");
+            sheet.Cell(2, 1).Value(1);
+            sheet.Cell(2, 2).Value("John Doe");
             source.Save(stream);
         }
 

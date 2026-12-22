@@ -6,19 +6,19 @@ public static partial class VerifyOfficeIMO
     {
         VerifierSettings.RegisterStreamConverter(
             "pages",
-            (_, stream, context) => Convert(IWorkSourceDocument.Load(stream), context));
+            (_, stream, context) => Loaded(IWorkDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterStreamConverter(
             "numbers",
-            (_, stream, context) => Convert(IWorkSourceDocument.Load(stream), context));
+            (_, stream, context) => Loaded(IWorkDocument.Load(stream), context, Convert));
         VerifierSettings.RegisterStreamConverter(
             "key",
-            (_, stream, context) => Convert(IWorkSourceDocument.Load(stream), context));
-        VerifierSettings.RegisterFileConverter<IWorkSourceDocument>(Convert);
+            (_, stream, context) => Loaded(IWorkDocument.Load(stream), context, Convert));
+        VerifierSettings.RegisterFileConverter<IWorkDocument>(Convert);
     }
 
     // OfficeIMO reads iWork documents but writes them only from its own authoring model, so there is
     // no document to verify, only what was read
-    static ConversionResult Convert(IWorkSourceDocument document, IReadOnlyDictionary<string, object> context)
+    static ConversionResult Convert(IWorkDocument document, IReadOnlyDictionary<string, object> context)
     {
         switch (document.Kind)
         {

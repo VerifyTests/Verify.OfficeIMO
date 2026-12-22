@@ -8,7 +8,7 @@ public static partial class VerifyOfficeIMO
         {
             VerifierSettings.RegisterStreamConverter(
                 extension,
-                (_, stream, context) => Convert(OdfDocument.Load(stream), context));
+                (_, stream, context) => Loaded(OdfDocument.Load(stream), context, Convert));
         }
 
         VerifierSettings.RegisterFileConverter<OdfDocument>(Convert);
@@ -55,7 +55,7 @@ public static partial class VerifyOfficeIMO
                 }
 
                 break;
-            case OdpPresentation presentation:
+            case OdpDocument presentation:
                 extension = "odp";
                 var slides = presentation.Slides;
                 content = new
@@ -98,7 +98,9 @@ public static partial class VerifyOfficeIMO
                     builder.Append(',');
                 }
 
-                builder.Append(Csv.Escape(sheet.Cell(row, column).Text));
+                // GetValue rather than Cell, which is for editing, so splits the repeated cells it
+                // reads, changing the ods that is verified
+                builder.Append(Csv.Escape(sheet.GetValue(row, column).DisplayText));
             }
 
             builder.AppendLineN();
