@@ -10,7 +10,7 @@
     <PackageVersion Include="OfficeIMO.DjVu" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Email" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Email.Pdf" Version="4.0.0" />
-    <PackageVersion Include="OfficeIMO.Epub" Version="4.0.0" />
+    <PackageVersion Include="OfficeIMO.Epub" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Epub.Image" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.IWork" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Mhtml" Version="4.0.0" />
