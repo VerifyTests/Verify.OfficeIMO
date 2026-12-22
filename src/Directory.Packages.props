@@ -16,7 +16,7 @@
     <PackageVersion Include="OfficeIMO.Mhtml" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.OneNote" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.OpenDocument" Version="4.0.1" />
-    <PackageVersion Include="OfficeIMO.Pdf" Version="4.0.0" />
+    <PackageVersion Include="OfficeIMO.Pdf" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Project" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Publisher" Version="4.0.0" />
     <PackageVersion Include="OfficeIMO.Rtf" Version="4.0.1" />
@@ -24,8 +24,8 @@
     <PackageVersion Include="OfficeIMO.Xps" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.Excel" Version="4.0.1" />
     <PackageVersion Include="OfficeIMO.PowerPoint" Version="4.0.1" />
-    <PackageVersion Include="OfficeIMO.Word" Version="4.0.0" />
-    <PackageVersion Include="OfficeIMO.Word.Pdf" Version="4.0.0" />
+    <PackageVersion Include="OfficeIMO.Word" Version="4.0.1" />
+    <PackageVersion Include="OfficeIMO.Word.Pdf" Version="4.0.1" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="31.0.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.195" />
     <PackageVersion Include="ProjectFiles" Version="1.8.2" />
