@@ -4,7 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="DeterministicIoPackaging" />
-    <PackageReference Include="DocumentFormat.OpenXml" />
     <PackageReference Include="OfficeIMO.Access" />
     <PackageReference Include="OfficeIMO.DjVu" />
     <PackageReference Include="OfficeIMO.Email" />

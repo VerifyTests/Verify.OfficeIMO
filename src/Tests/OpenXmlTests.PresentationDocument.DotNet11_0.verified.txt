@@ -1,3 +1,0 @@
-﻿{
-  SlideCount: 1
-}
