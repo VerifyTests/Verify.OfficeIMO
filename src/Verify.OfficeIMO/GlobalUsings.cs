@@ -1,6 +1,7 @@
 global using System.Globalization;
+global using System.IO.Compression;
+global using System.Xml.Linq;
 global using DeterministicIoPackaging;
-global using DocumentFormat.OpenXml.Packaging;
 global using OfficeIMO;
 global using OfficeIMO.Access;
 global using OfficeIMO.DjVu;

@@ -1,5 +1,3 @@
-using WordParagraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
-
 namespace VerifyTests;
 
 public static partial class VerifyOfficeIMO
@@ -172,15 +170,7 @@ public static partial class VerifyOfficeIMO
         stream.Position = 0;
 
         // read back from what was saved, so the text is of the same document as the docx
-        List<string> paragraphs;
-        using (var package = WordprocessingDocument.Open(stream, false))
-        {
-            paragraphs = package.MainDocumentPart?.Document?.Body?
-                             .Descendants<WordParagraph>()
-                             .Select(_ => _.InnerText)
-                             .ToList() ??
-                         [];
-        }
+        var paragraphs = WordText.ReadParagraphs(stream);
 
         var properties = document.Properties;
         var info = new WordInfo
