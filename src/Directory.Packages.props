@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="DeterministicIoPackaging" Version="1.1.0" />
+    <PackageVersion Include="DeterministicIoPackaging" Version="1.1.1" />
     <PackageVersion Include="OfficeIMO.Access" Version="4.1.0" />
     <PackageVersion Include="OfficeIMO.DjVu" Version="4.1.0" />
     <PackageVersion Include="OfficeIMO.Email" Version="4.1.0" />
